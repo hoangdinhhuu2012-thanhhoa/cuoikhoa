@@ -1,0 +1,152 @@
+
+/* Cài đặt chung */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4ff;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* Khung nội dung */
+.container {
+    width: 90%;
+    max-width: 700px;
+    margin: 50px auto;
+}
+
+.box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.box h2 {
+    color: #4361ee;
+    margin-bottom: 20px;
+}
+
+.box p {
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.info {
+    background: #f0f4ff;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+/* Nút bấm */
+button {
+    background: #4361ee;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #3046bd;
+    transform: translateY(-2px);
+}
+
+/* Câu hỏi */
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    color: #4361ee;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+#question {
+    color: #222;
+    text-align: left;
+}
+
+.answer {
+    display: block;
+    text-align: left;
+    background: #f5f7ff;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.answer:hover {
+    background: #e7ecff;
+    border-color: #4361ee;
+}
+
+.answer input {
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+/* Ẩn nội dung */
+.hidden {
+    display: none;
+}
+
+/* Kết quả */
+#score {
+    font-size: 45px;
+    color: #4361ee;
+    margin: 20px;
+}
+
+#comment {
+    color: #7209b7;
+    margin-top: 20px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container {
+        margin: 25px auto;
+    }
+
+    .box {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+}

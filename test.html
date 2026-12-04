@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Thi trắc nghiệm trực tuyến</title>
+    <link rel="stylesheet" href="teststyle.css">
+</head>
+<body>
+
+<!-- TRANG ĐĂNG NHẬP -->
+<section id="login" class="login-container">
+    <div class="login-box">
+        <h1>🎓 QuizMaster</h1>
+        <p>Chào mừng bạn đến với hệ thống thi trắc nghiệm!</p>
+
+        <form id="login-form">
+            <label>Tên đăng nhập</label>
+            <input type="text" id="username"
+                   placeholder="Nhập tên đăng nhập" required>
+
+            <label>Mật khẩu</label>
+            <input type="password" id="password"
+                   placeholder="Nhập mật khẩu" required>
+
+            <p id="login-error"></p>
+
+            <button type="submit">Đăng nhập</button>
+        </form>
+
+        <p class="note">Học tập và chinh phục thử thách!</p>
+    </div>
+</section>
+
+<!-- WEBSITE QUIZMASTER -->
+<div id="website" class="hidden">
+
+    <header>
+        <h1>🎓 QuizMaster</h1>
+        <p>Kiểm tra kiến thức - Chinh phục thử thách</p>
+        <button class="logout-btn" onclick="logout()">
+            Đăng xuất
+        </button>
+    </header>
+
+    <main class="container">
+
+        <!-- TRANG GIỚI THIỆU -->
+        <section id="intro" class="box">
+            <h2>Chào mừng đến với QuizMaster!</h2>
+
+            <p>
+                Hãy tham gia bài kiểm tra kiến thức tổng hợp
+                để thử thách bản thân.
+            </p>
+
+            <div class="info">
+                <p>📝 Số câu hỏi: 5 câu</p>
+                <p>⏱ Thời gian: Không giới hạn</p>
+                <p>⭐ Điểm tối đa: 10 điểm</p>
+            </div>
+
+            <button onclick="startQuiz()">
+                Bắt đầu làm bài
+            </button>
+        </section>
+
+        <!-- TRANG CÂU HỎI -->
+        <section id="quiz" class="box hidden">
+            <div class="quiz-info">
+                <span id="question-number"></span>
+                <span id="progress"></span>
+            </div>
+
+            <h2 id="question"></h2>
+
+            <div id="answers"></div>
+
+            <button id="next-btn" onclick="nextQuestion()">
+                Câu tiếp theo
+            </button>
+        </section>
+
+        <!-- TRANG KẾT QUẢ -->
+        <section id="result" class="box hidden">
+            <h2>🎉 Kết quả bài kiểm tra</h2>
+
+            <h1 id="score"></h1>
+
+            <p id="correct"></p>
+            <p id="wrong"></p>
+
+            <h3 id="comment"></h3>
+
+            <button onclick="restartQuiz()">
+                Làm lại bài
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 QuizMaster | Website thi trắc nghiệm trực tuyến</p>
+    </footer>
+
+</div>
+
+<script>
+
+// =================================
+// 1. CHỨC NĂNG ĐĂNG NHẬP
+// =================================
+
+const loginForm = document.getElementById("login-form");
+
+loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    // Tài khoản thử nghiệm
+    if (username === "admin" && password === "123456") {
+
+        // Ẩn trang đăng nhập
+        document.getElementById("login").classList.add("hidden");
+
+        // Hiện website QuizMaster
+        document.getElementById("website").classList.remove("hidden");
+
+        // Hiện trang giới thiệu
+        showPage("intro");
+
+        document.getElementById("login-error").innerText = "";
+
+    } else {
+        document.getElementById("login-error").innerText =
+            "Tên đăng nhập hoặc mật khẩu không chính xác!";
+    }
+});
+
+
+// =================================
+// 2. DANH SÁCH CÂU HỎI
+// =================================
+
+const questions = [
+    {
+        question: "HTML là viết tắt của cụm từ nào?",
+        answers: [
+            "Hyper Text Markup Language",
+            "High Text Machine Language",
+            "Hyper Tool Multi Language",
+            "Home Text Markup Language"
+        ],
+        correct: 0
+    },
+    {
+        question: "CSS được sử dụng để làm gì?",
+        answers: [
+            "Xử lý dữ liệu",
+            "Trang trí và định dạng giao diện",
+            "Quản lý cơ sở dữ liệu",
+            "Tạo máy chủ"
+        ],
+        correct: 1
+    },
+    {
+        question: "JavaScript có chức năng chính là gì?",
+        answers: [
+            "Tạo cấu trúc website",
+            "Thiết kế hình ảnh",
+            "Tạo tính tương tác cho website",
+            "Lưu trữ dữ liệu"
+        ],
+        correct: 2
+    },
+    {
+        question: "Thẻ nào dùng để tạo tiêu đề lớn nhất trong HTML?",
+        answers: [
+            "<h6>",
+            "<head>",
+            "<title>",
+            "<h1>"
+        ],
+        correct: 3
+    },
+    {
+        question: "Thuộc tính CSS nào dùng để đổi màu chữ?",
+        answers: [
+            "background",
+            "font-size",
+            "color",
+            "margin"
+        ],
+        correct: 2
+    }
+];
+
+
+// =================================
+// 3. BIẾN LƯU TRẠNG THÁI
+// =================================
+
+let currentQuestion = 0;
+let userAnswers = [];
+
+
+// =================================
+// 4. CHUYỂN TRANG
+// =================================
+
+function showPage(page) {
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("result").classList.add("hidden");
+
+    document.getElementById(page).classList.remove("hidden");
+}
+
+
+// =================================
+// 5. BẮT ĐẦU BÀI THI
+// =================================
+
+function startQuiz() {
+    currentQuestion = 0;
+    userAnswers = [];
+
+    showPage("quiz");
+    showQuestion();
+}
+
+
+// =================================
+// 6. HIỂN THỊ CÂU HỎI
+// =================================
+
+function showQuestion() {
+    const q = questions[currentQuestion];
+
+    document.getElementById("question-number").innerText =
+        `Câu ${currentQuestion + 1}/${questions.length}`;
+
+    document.getElementById("progress").innerText =
+        `${Math.round((currentQuestion + 1) / questions.length * 100)}%`;
+
+    document.getElementById("question").innerText = q.question;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+        const label = document.createElement("label");
+        label.className = "answer";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "answer";
+        radio.value = index;
+
+        radio.checked = userAnswers[currentQuestion] === index;
+
+        radio.addEventListener("change", function() {
+            userAnswers[currentQuestion] = index;
+        });
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(answer));
+
+        answersDiv.appendChild(label);
+    });
+
+    const nextBtn = document.getElementById("next-btn");
+
+    nextBtn.innerText =
+        currentQuestion === questions.length - 1
+        ? "Hoàn thành bài thi"
+        : "Câu tiếp theo";
+}
+
+
+// =================================
+// 7. CHUYỂN CÂU HỎI
+// =================================
+
+function nextQuestion() {
+
+    if (userAnswers[currentQuestion] === undefined) {
+        alert("Vui lòng chọn một đáp án!");
+        return;
+    }
+
+    if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        showQuestion();
+    } else {
+        showResult();
+    }
+}
+
+
+// =================================
+// 8. TÍNH ĐIỂM VÀ HIỂN THỊ KẾT QUẢ
+// =================================
+
+function showResult() {
+
+    let correctCount = 0;
+
+    questions.forEach((q, index) => {
+        if (userAnswers[index] === q.correct) {
+            correctCount++;
+        }
+    });
+
+    const wrongCount = questions.length - correctCount;
+
+    const score = (correctCount / questions.length * 10).toFixed(1);
+
+    showPage("result");
+
+    document.getElementById("score").innerText =
+        score + " / 10 điểm";
+
+    document.getElementById("correct").innerText =
+        "Số câu trả lời đúng: " + correctCount;
+
+    document.getElementById("wrong").innerText =
+        "Số câu trả lời sai: " + wrongCount;
+
+    let comment = "";
+
+    if (score >= 8) {
+        comment = "Xuất sắc! Bạn có kiến thức rất tốt!";
+    } else if (score >= 5) {
+        comment = "Khá tốt! Hãy cố gắng hơn nữa nhé!";
+    } else {
+        comment = "Bạn cần ôn tập thêm kiến thức. Cố lên!";
+    }
+
+    document.getElementById("comment").innerText = comment;
+}
+
+
+// =================================
+// 9. LÀM LẠI BÀI THI
+// =================================
+
+function restartQuiz() {
+    currentQuestion = 0;
+    userAnswers = [];
+
+    showPage("intro");
+}
+
+
+// =================================
+// 10. ĐĂNG XUẤT
+// =================================
+
+function logout() {
+
+    document.getElementById("website").classList.add("hidden");
+
+    document.getElementById("login").classList.remove("hidden");
+
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+
+    document.getElementById("login-error").innerText = "";
+
+    currentQuestion = 0;
+    userAnswers = [];
+}
+
+</script>
+</body>
+</html>

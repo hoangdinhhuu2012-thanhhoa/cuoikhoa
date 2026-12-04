@@ -1,0 +1,91 @@
+
+/* ===== TRANG ĐĂNG NHẬP ===== */
+body {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(
+        135deg,
+        #4361ee,
+        #7209b7
+    );
+}
+
+.login-box {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.login-box h1 {
+    color: #4361ee;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.login-subtitle {
+    color: #777;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    border-color: #4361ee;
+    box-shadow: 0 0 5px rgba(67,97,238,0.3);
+}
+
+.login-btn {
+    width: 100%;
+    margin-top: 10px;
+    background: #4361ee;
+}
+
+.login-btn:hover {
+    background: #3046bd;
+}
+
+.login-note {
+    color: #888;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+#login-error {
+    color: red;
+    font-size: 14px;
+}
+
+/* Ẩn các thành phần */
+.hidden {
+    display: none !important;
+}

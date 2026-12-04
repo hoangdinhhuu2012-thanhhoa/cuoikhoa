@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>QuizMaster - Bài kiểm tra</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio id="snap" src="library-of-ruina-sfx-click-dice-roll-finger-snap-made-with-Voicemod.mp3"></audio>
+    
+<div id="intro" class="box">
+    <h2>Chào mừng đến QuizMaster!</h2>
+    <p>Hãy thử sức với bài kiểm tra kiến thức.</p>
+    <button onclick="startQuiz()" class="notbuton">
+        <img src="a7u37wmpkc1i1.jpeg" width="400px">
+    </button>
+</div>
+
+<div id="quiz" class="box hidden">
+    <h2 id="question"></h2>
+    <div id="answers"></div>
+    <button onclick="nextQuestion()" class="buton">Tiếp theo</button>
+</div>
+
+<div id="result" class="box hidden">
+    <h2>Kết quả bài thi</h2>
+    <h1 id="score"></h1>
+    <img id="perfect" src="hq720.jpg" class="hidden" width="300px">
+    <img id="imperfect" src="maxresdefault.jpg" class="hidden" width="300px">
+    <audio id="perfect2" src="sacrifices-the-rook.mp3"></audio>
+    <p id="correct"></p>
+    <p id="wrong"></p>
+    <p id="comment"></p>
+    <button onclick="restart()" class="buton">Làm lại</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

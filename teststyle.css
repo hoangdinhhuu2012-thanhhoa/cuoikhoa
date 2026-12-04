@@ -1,0 +1,210 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4ff;
+    color: #333;
+}
+
+/* Ẩn trang */
+.hidden {
+    display: none !important;
+}
+
+/* ĐĂNG NHẬP */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+}
+
+.login-box {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.login-box h1 {
+    color: #4361ee;
+    margin-bottom: 15px;
+}
+
+.login-box p {
+    color: #777;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.login-box label {
+    display: block;
+    text-align: left;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.login-box input:focus {
+    outline: none;
+    border-color: #4361ee;
+}
+
+#login-error {
+    color: red;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+.logout-btn {
+    background: #e63946;
+    margin-top: 15px;
+}
+
+.logout-btn:hover {
+    background: #c1121f;
+}
+
+/* NỘI DUNG */
+.container {
+    width: 90%;
+    max-width: 700px;
+    margin: 50px auto;
+}
+
+.box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.box h2 {
+    color: #4361ee;
+    margin-bottom: 20px;
+}
+
+.box p {
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.info {
+    background: #f0f4ff;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+/* NÚT BẤM */
+button {
+    background: #4361ee;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #3046bd;
+}
+
+/* CÂU HỎI */
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    color: #4361ee;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+#question {
+    color: #222;
+    text-align: left;
+}
+
+.answer {
+    display: block;
+    text-align: left;
+    background: #f5f7ff;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.answer:hover {
+    background: #e7ecff;
+    border-color: #4361ee;
+}
+
+.answer input {
+    margin-right: 10px;
+}
+
+/* KẾT QUẢ */
+#score {
+    font-size: 45px;
+    color: #4361ee;
+    margin: 20px;
+}
+
+#comment {
+    color: #7209b7;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+/* ĐIỆN THOẠI */
+@media (max-width: 600px) {
+    .container {
+        margin: 25px auto;
+    }
+
+    .box {
+        padding: 20px;
+    }
+}
